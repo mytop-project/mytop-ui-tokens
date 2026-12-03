@@ -37,7 +37,11 @@ and file listings, not from a build.
 2. **No same-named copies.** Where droidtop and Enginehost both ship `Dark surface variant`, the shared source has one
    definition. Today's three dark differences cannot be moved "byte-identically" for both, so the shared source carries both
    values as named product variants (documented, e.g. `surfaceVariant` and `surfaceVariant.enginehost`) until Mech picks one.
-3. **Light palettes stay variants.** Shared layer holds `light.droidtop` and `light.enginehost` as they are today.
+3. **One light palette (Mech, #206 follow-up).** Both apps consume the same light palette from this package; app-specific
+   light palettes under shared names are not allowed. Until Mech picks values, the two current sets sit in the source as
+   *candidates* (`light.candidate.droidtop`, `light.candidate.enginehost`), each app still shipping its own bytes, and the
+   migration does not touch them. The coordinator's recommendation to start from Enginehost's set is not a choice made here.
+   Name-by-name diff and Enginehost contrast ratios: `light-palette-diff-and-contrast-2026-12-03.md`.
 4. **Generated bindings.** The source is one data file (colour roles per scheme and variant, spacing steps by value,
    corners, touch and focus sizes, type roles) in `mytop-ui-tokens`; a generator emits Compose `DesignTokens`, Android
    `colors.xml`/`dimens.xml` and `tokens.css`. The generated files are checked in and a CI diff proves they match.
@@ -54,10 +58,13 @@ and file listings, not from a build.
    Compose side already compiles from mytop-ui, so this is a change inside the pinned library).
 3. **Enginehost spacing, corners, touch, focus stroke.** Generated `dimens.xml` replaces the hand-written one: values agree
    today, so this changes nothing visible. Enginehost pins the token package.
-4. **Enginehost dark and light colours as named variants.** Generated `colors.xml` and `values-night/colors.xml`, byte-for-byte
-   today's values.
+4. **Enginehost dark colours as named variants, light colours as the candidate set.** Generated `colors.xml` and
+   `values-night/colors.xml`, byte-for-byte today's values.
 5. **Dark reconciliation (needs Mech).** Collapse the three differing dark values to one, as a separate visible-change commit.
-6. **Light palette (needs Mech).** Choose or derive; separate commit.
+6. **Light palette (needs Mech).** Mech picks values (the coordinator suggests starting from Enginehost's contrast-checked
+   set); the picked palette replaces both candidates, droidtop and Enginehost both consume it, and the generator's contrast
+   test (text 4.5:1, large text and UI 3:1) gates it. Representative screens in both apps are checked before it merges.
+   Separate visible-change commit; droidtop gains roles it has no value for today (containers, danger, good).
 7. **Fallback and accent literals.** Move `OutsideGamingColors.ACCENTS`, `GamingThemeMapping` fallbacks, `shell-default-hooks`
    dialog colour and the launcher-icon colours onto tokens. Add the Lavender accent `#AAA4E6` as a token here, for the
    Plasma side (session icon, lock theme) to consume; Lilac's stays unset until approved.
