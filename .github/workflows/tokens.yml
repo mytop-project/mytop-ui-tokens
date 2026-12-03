@@ -1,0 +1,23 @@
+name: Tokens
+
+# The token source design/tokens.json is checked for structure and hex format (scripts/check_tokens.py); contrast is printed
+# for information until a palette is chosen (mytop-project/tracker#206).
+on:
+  push:
+    branches: [main, "ci/**", "review/**"]
+    paths: ["design/**", "scripts/**", ".github/workflows/tokens.yml"]
+  pull_request:
+    paths: ["design/**", "scripts/**", ".github/workflows/tokens.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/check_tokens.py design/tokens.json

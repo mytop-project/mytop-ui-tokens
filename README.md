@@ -14,3 +14,10 @@ builds the programs that pin it against each change; it publishes no releases or
   The programs also target mobile Linux.
 - **Replace in place:** code moves here in the change that deletes the copy it replaces in a program.
 - Licence: GPL-3.0 (see `LICENSE`).
+
+## Token source (in progress)
+
+`design/tokens.json` is the one source the apps will generate their colour and size definitions from (tracker #206). It is
+currently a **transcription** of what droidtop and Enginehost ship today, with the two light palettes as candidates until
+one shared light palette is chosen; nothing in it is a decision. `python3 -I scripts/check_tokens.py` validates it.
+See `docs/duplicate-resources-audit-2026-12-03.md` for the migration order.
